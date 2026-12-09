@@ -12,7 +12,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -24,7 +24,7 @@ import static net.hearthian.wetsand.WetSand.MOD_ID;
 public class initializer {
     public static final Block SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.UNAFFECTED,
-            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "sand")))
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "sand")))
     );
     public static final Block MOIST_SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.MOIST,
@@ -40,7 +40,7 @@ public class initializer {
     );
     public static final Block SLIMED_SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.UNAFFECTED,
-            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "slimed_sand")))
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "slimed_sand")))
     );
     public static final Block SLIMED_MOIST_SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.MOIST,
@@ -57,7 +57,7 @@ public class initializer {
 
     public static final Block RED_SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.UNAFFECTED,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "red_sand")))
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "red_sand")))
     );
     public static final Block MOIST_RED_SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.MOIST,
@@ -73,7 +73,7 @@ public class initializer {
     );
     public static final Block SLIMED_RED_SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.UNAFFECTED,
-            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "slimed_red_sand")))
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "slimed_red_sand")))
     );
     public static final Block SLIMED_MOIST_RED_SAND = new WettableFallingBlock(
             Wettable.HumidityLevel.MOIST,
@@ -91,7 +91,7 @@ public class initializer {
     public static final Block SUSPICIOUS_SAND = new WettableBrushableBlock(
             Wettable.HumidityLevel.UNAFFECTED, SAND, SoundEvents.BRUSH_SAND, SoundEvents.BRUSH_SAND,
             BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE)
-                    .strength(0.25F).sound(SoundType.SUSPICIOUS_SAND)
+                    .strength(0.25F).sound(BlockSoundSets.SUSPICIOUS_SAND)
                     .pushReaction(PushReaction.POPPED).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "suspicious_sand")))
     );
     public static final Block MOIST_SUSPICIOUS_SAND = new WettableBrushableBlock(
@@ -108,7 +108,7 @@ public class initializer {
     );
     public static final Block SLIMED_SUSPICIOUS_SAND = new WettableBrushableBlock(
             Wettable.HumidityLevel.UNAFFECTED, SLIMED_SAND, SoundEvents.BRUSH_SAND, SoundEvents.BRUSH_SAND,
-            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "slimed_suspicious_sand")))
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "slimed_suspicious_sand")))
     );
     public static final Block SLIMED_MOIST_SUSPICIOUS_SAND = new WettableBrushableBlock(
             Wettable.HumidityLevel.MOIST, SLIMED_MOIST_SAND, SoundEvents.BRUSH_SAND, SoundEvents.BRUSH_SAND,
@@ -123,22 +123,22 @@ public class initializer {
             BlockBehaviour.Properties.ofFullCopy(SUSPICIOUS_SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "slimed_soaked_suspicious_sand")))
     );
 
-    public static final Block SLIMED_BLACK_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.BLACK.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_black_concrete_powder"))));
-    public static final Block SLIMED_BLUE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.BLUE.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_blue_concrete_powder"))));
-    public static final Block SLIMED_BROWN_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.BROWN.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_brown_concrete_powder"))));
-    public static final Block SLIMED_CYAN_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.CYAN.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_cyan_concrete_powder"))));
-    public static final Block SLIMED_GRAY_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.GRAY.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_gray_concrete_powder"))));
-    public static final Block SLIMED_GREEN_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.GREEN.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_green_concrete_powder"))));
-    public static final Block SLIMED_LIGHT_BLUE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.LIGHT_BLUE.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_light_blue_concrete_powder"))));
-    public static final Block SLIMED_LIGHT_GRAY_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.LIGHT_GRAY.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_light_gray_concrete_powder"))));
-    public static final Block SLIMED_LIME_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.LIME.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_lime_concrete_powder"))));
-    public static final Block SLIMED_MAGENTA_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.MAGENTA.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_magenta_concrete_powder"))));
-    public static final Block SLIMED_ORANGE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.ORANGE.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_orange_concrete_powder"))));
-    public static final Block SLIMED_PINK_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.PINK.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_pink_concrete_powder"))));
-    public static final Block SLIMED_PURPLE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.PURPLE.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_purple_concrete_powder"))));
-    public static final Block SLIMED_RED_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.RED.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_red_concrete_powder"))));
-    public static final Block SLIMED_WHITE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.WHITE.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_white_concrete_powder"))));
-    public static final Block SLIMED_YELLOW_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(DyeColor.YELLOW.getMapColor()).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_yellow_concrete_powder"))));
+    public static final Block SLIMED_BLACK_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLACK)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_black_concrete_powder"))));
+    public static final Block SLIMED_BLUE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BLUE)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_blue_concrete_powder"))));
+    public static final Block SLIMED_BROWN_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.BROWN)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_brown_concrete_powder"))));
+    public static final Block SLIMED_CYAN_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.CYAN)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_cyan_concrete_powder"))));
+    public static final Block SLIMED_GRAY_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GRAY)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_gray_concrete_powder"))));
+    public static final Block SLIMED_GREEN_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_green_concrete_powder"))));
+    public static final Block SLIMED_LIGHT_BLUE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.LIGHT_BLUE)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_light_blue_concrete_powder"))));
+    public static final Block SLIMED_LIGHT_GRAY_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.LIGHT_GRAY)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_light_gray_concrete_powder"))));
+    public static final Block SLIMED_LIME_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.LIME)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_lime_concrete_powder"))));
+    public static final Block SLIMED_MAGENTA_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.MAGENTA)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_magenta_concrete_powder"))));
+    public static final Block SLIMED_ORANGE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.ORANGE)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_orange_concrete_powder"))));
+    public static final Block SLIMED_PINK_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PINK)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_pink_concrete_powder"))));
+    public static final Block SLIMED_PURPLE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.PURPLE)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_purple_concrete_powder"))));
+    public static final Block SLIMED_RED_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.RED)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_red_concrete_powder"))));
+    public static final Block SLIMED_WHITE_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.WHITE)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_white_concrete_powder"))));
+    public static final Block SLIMED_YELLOW_CONCRETE_POWDER = new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.YELLOW)).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_yellow_concrete_powder"))));
 
     public static TagKey<Block> WettableTag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "wettable"));
     public static TagKey<Block> DriableTag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "driable"));

@@ -61,7 +61,7 @@ public class Events {
                 level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             else {
-                level.playSound(null, pos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.SLIME_BLOCK.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 level.sendParticles(ParticleTypes.ITEM_SLIME, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 30, 0.1, 0.3, 0.1, 0);
             }
             level.setBlockAndUpdate(pos, blockState);

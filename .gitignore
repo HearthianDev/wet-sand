@@ -30,7 +30,7 @@ bin/
 
 # fabric
 
-runClient/
+run/
 runServer/
 
 # java

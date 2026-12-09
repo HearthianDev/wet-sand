@@ -75,7 +75,7 @@ public class WettableBrushableBlock extends BrushableBlock implements Wettable {
             level.levelEvent(2001, BlockPos.containing(centerOfEntity), Block.getId(entity.getBlockState()));
             level.gameEvent(entity, GameEvent.BLOCK_DESTROY, centerOfEntity);
 
-            level.playSound(null, pos, SoundEvents.SUSPICIOUS_SAND_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.SUSPICIOUS_SAND.breakSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
     }
 

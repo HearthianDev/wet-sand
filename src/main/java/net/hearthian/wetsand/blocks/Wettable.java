@@ -59,7 +59,7 @@ public interface Wettable {
     AtomicInteger maxHumidityLevel = new AtomicInteger(0);
 
     for (BlockPos conditionPos : BlockPos.withinBoxByManhattanDistance(pos, HUMIDITY_RANGE, HUMIDITY_RANGE, HUMIDITY_RANGE)) {
-      if (world.getFluidState(conditionPos).is(Fluids.WATER) || world.getFluidState(conditionPos).is(Fluids.FLOWING_WATER)) {
+      if (world.getFluidState(conditionPos).is(Fluids.WATER)) {
         int distance = conditionPos.distChessboard(pos);
 
         if (closestWater > distance) {
