@@ -95,9 +95,12 @@ public class WettableBrushableBlock extends BrushableBlock implements Wettable {
         if (humidityLevel.ordinal() <= 1 && FallingBlock.isFree(world.getBlockState(pos.below())) && pos.getY() >= world.getMinY()) {
             FallingBlockEntity fallingBlockEntity = FallingBlockEntity.fall(world, pos, state);
             if (be instanceof BrushableBlockEntity brushableBlockEntity) {
-                ItemStack.CODEC.encodeStart(NbtOps.INSTANCE, brushableBlockEntity.getItem()).getOrThrow().asCompound().ifPresent(compound ->
-                        fallingBlockEntity.setComponent(DataComponents.CUSTOM_DATA, CustomData.of(compound))
-                );
+                ItemStack it = brushableBlockEntity.getItem();
+                if (!it.isEmpty()) {
+                    ItemStack.CODEC.encodeStart(NbtOps.INSTANCE, it).getOrThrow().asCompound().ifPresent(compound ->
+                            fallingBlockEntity.setComponent(DataComponents.CUSTOM_DATA, CustomData.of(compound))
+                    );
+                }
             }
             if (!fallingBlockEntity.getBlockState().is(SuspiciousSlimedTag)) {
                 fallingBlockEntity.disableDrop();
