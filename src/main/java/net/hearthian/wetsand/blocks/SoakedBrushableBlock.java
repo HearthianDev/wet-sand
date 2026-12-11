@@ -20,7 +20,6 @@ public class SoakedBrushableBlock extends WettableBrushableBlock implements Wett
     protected static final VoxelShape COLLISION_SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 14.0, 16.0);
     private final HumidityLevel humidityLevel;
 
-
     public SoakedBrushableBlock(HumidityLevel humidityLevel, Block baseBlock, SoundEvent brushingSound, SoundEvent brushingCompleteSound, Properties settings) {
         super(humidityLevel, baseBlock, brushingSound, brushingCompleteSound, settings);
         this.humidityLevel = humidityLevel;
