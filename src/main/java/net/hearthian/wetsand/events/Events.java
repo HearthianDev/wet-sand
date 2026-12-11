@@ -55,7 +55,7 @@ public class Events {
     private static void handleDeslime(BlockState blockState, Level level, Player player, InteractionHand hand, BlockHitResult blockHit) {
         if (level instanceof ServerLevel serverLevel) {
             BlockPos pos = blockHit.getBlockPos();
-            BlockEntity entity = serverLevel.getBlockEntity(pos);
+            BlockEntity entity = level.getBlockEntity(pos);
 
             //TODO: make this line updates the concrete powder next to water to make it concrete when deslimed
             serverLevel.setBlockAndUpdate(pos, blockState);
@@ -63,7 +63,14 @@ public class Events {
             player.getItemInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
 
             serverLevel.playSound(null, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1.0f, 1.0f);
-            serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 30, 0.1, 0.3, 0.1, 0);
+            serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() - 0.1, 5, 0.25, 0.25, 0, 0.25);
+            serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 1.1, 5, 0.25, 0.25, 0, 0.25);
+
+            serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() - 0.1, pos.getZ() + 0.5, 5, 0.25, 0, 0.25, 0.25);
+            serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 5, 0.25, 0, 0.25, 0.25);
+
+            serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() - 0.1, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0, 0.25, 0.25, 0.25);
+            serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 1.1, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0, 0.25, 0.25, 0.25);
 
             if (entity instanceof BrushableBlockEntity BrushableBlockEntity) {
                 BlockEntity entity2 = serverLevel.getBlockEntity(pos);
@@ -74,8 +81,8 @@ public class Events {
         } else {
             player.swing(hand);
         }
-
     }
+
     private static void setBlockResult(BlockState blockState, ServerLevel level, Player player, BlockHitResult blockHit, boolean returnBottle) {
         if (!level.isClientSide()) {
             BlockPos pos = blockHit.getBlockPos();
@@ -144,7 +151,7 @@ public class Events {
         UseBlockCallback.EVENT.register((player, level, hand, blockHit) -> {
             BlockState state = level.getBlockState(blockHit.getBlockPos());
 
-            if (!player.isSpectator() /*&& level instanceof ServerLevel serverLevel*/ && state.is(SlimedTag)) {
+            if (!player.isSpectator() && state.is(SlimedTag)) {
                 if (player.getItemInHand(hand).is(ItemTags.SHOVELS)) {
                     if (state.is(ConcretePowderSlimedTag)) {
                         Optional.ofNullable((Block)(SLIMED_CONCRETE_POWDER_EQUIVALENCE.get().inverse()).get(state.getBlock()))
