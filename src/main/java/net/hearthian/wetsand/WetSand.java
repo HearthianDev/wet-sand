@@ -23,10 +23,12 @@ public class WetSand implements ModInitializer {
         // However, some things (like resources) may still be uninitialized.
         // Proceed with mild caution.
 
-        LOGGER.info("Initializing...");
+        LOGGER.info("Wetting sand...");
         initBlockItems();
         initCreativePlacement();
         // Register events
         Events.registerDry();
+        Events.registerSlime();
+        Events.registerUnslime();
     }
 }
