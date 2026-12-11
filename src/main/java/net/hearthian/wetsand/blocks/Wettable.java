@@ -22,6 +22,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
@@ -38,10 +39,10 @@ public interface Wettable {
   );
 
   Supplier<BiMap<Object, Object>> HUMIDITY_LEVEL_INCREASES = Suppliers.memoize(() -> ImmutableBiMap.builder()
-    .put(Blocks.SAND, MOIST_SAND).put(MOIST_SAND, WET_SAND).put(WET_SAND, SOAKED_SAND)
-    .put(Blocks.SUSPICIOUS_SAND, MOIST_SUSPICIOUS_SAND).put(MOIST_SUSPICIOUS_SAND, WET_SUSPICIOUS_SAND).put(WET_SUSPICIOUS_SAND, SOAKED_SUSPICIOUS_SAND)
-    .put(Blocks.RED_SAND, MOIST_RED_SAND).put(MOIST_RED_SAND, WET_RED_SAND).put(WET_RED_SAND, SOAKED_RED_SAND)
-    .build()
+          .put(Blocks.SAND, MOIST_SAND).put(MOIST_SAND, WET_SAND).put(WET_SAND, SOAKED_SAND)
+          .put(Blocks.SUSPICIOUS_SAND, MOIST_SUSPICIOUS_SAND).put(MOIST_SUSPICIOUS_SAND, WET_SUSPICIOUS_SAND).put(WET_SUSPICIOUS_SAND, SOAKED_SUSPICIOUS_SAND)
+          .put(Blocks.RED_SAND, MOIST_RED_SAND).put(MOIST_RED_SAND, WET_RED_SAND).put(WET_RED_SAND, SOAKED_RED_SAND)
+          .build()
   );
   Supplier<BiMap<Object, Object>> HUMIDITY_LEVEL_DECREASES = Suppliers.memoize(() -> Objects.requireNonNull(HUMIDITY_LEVEL_INCREASES.get()).inverse());
 
@@ -49,12 +50,20 @@ public interface Wettable {
 
   default Optional<BlockState> tryDrenchOrDry(BlockState state, ServerLevel world, BlockPos pos) {
     int currentLevel = this.getHumidityLevel().ordinal();
+    AtomicInteger closestWater = new AtomicInteger(HUMIDITY_RANGE + 1);
+    AtomicBoolean shouldDry = new AtomicBoolean(true);
 
     AtomicInteger maxHumidityLevel = new AtomicInteger(0);
 
     BlockPos.findClosestMatch(pos, HUMIDITY_RANGE, HUMIDITY_RANGE, (conditionPos) -> {
       if (world.getFluidState(conditionPos).is(Fluids.WATER) || world.getFluidState(conditionPos).is(Fluids.FLOWING_WATER)) {
         int distance = conditionPos.distChessboard(pos);
+
+        if (closestWater.get() > distance) {
+          shouldDry.set((HUMIDITY_RANGE - currentLevel) < distance - 1);
+          closestWater.set(distance);
+        }
+
         if ((HUMIDITY_RANGE - currentLevel) >= distance) {
           maxHumidityLevel.set(HUMIDITY_RANGE - distance + 1);
           return true;
@@ -63,6 +72,10 @@ public interface Wettable {
 
       return false;
     });
+
+    if (shouldDry.get()) {
+      return this.getDecreasedHumidityState(state);
+    }
 
     BlockPos[] adjacent = { pos.north(), pos.south(), pos.south(), pos.east(), pos.west(), pos.above(), pos.below() };
 
