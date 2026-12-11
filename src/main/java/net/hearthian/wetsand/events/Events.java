@@ -13,9 +13,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -49,22 +52,24 @@ public class Events {
             .build()
     );
 
-    private static void setBlockResult(BlockState blockState, ServerLevel level, Player player, BlockHitResult blockHit, boolean returnBottle) {
-        if (!level.isClientSide()) {
+    private static void setBlockResult(BlockState blockState, Level level, Player player, InteractionHand hand, BlockHitResult blockHit, boolean returnBottle) {
+        if (level instanceof ServerLevel serverLevel) {
             BlockPos pos = blockHit.getBlockPos();
-            BlockEntity entity = level.getBlockEntity(pos);
+            BlockEntity entity = serverLevel.getBlockEntity(pos);
 
-            player.getMainHandItem().shrink(1);
+            if (!player.isCreative()) {
+                player.getMainHandItem().shrink(1);
+            }
 
             if (returnBottle) {
                 player.addItem(Items.POTION.getDefaultInstance());
-                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+                serverLevel.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             else {
-                level.playSound(null, pos, SoundEvents.SLIME_BLOCK.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-                level.sendParticles(ParticleTypes.ITEM_SLIME, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 30, 0.1, 0.3, 0.1, 0);
+                serverLevel.playSound(null, pos, SoundEvents.SLIME_BLOCK.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                serverLevel.sendParticles(ParticleTypes.ITEM_SLIME, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 30, 0.1, 0.3, 0.1, 0);
             }
-            level.setBlockAndUpdate(pos, blockState);
+            serverLevel.setBlockAndUpdate(pos, blockState);
 
             if (entity instanceof BrushableBlockEntity BrushableBlockEntity) {
                 BlockEntity entity2 = level.getBlockEntity(pos);
@@ -72,17 +77,19 @@ public class Events {
                     ((BrushableBlockEntityAccessor) brushableBlockEntity2).wet_sand$setItem(BrushableBlockEntity.getItem());
                 }
             }
+        } else {
+            player.swing(hand, SwingAnimation.DEFAULT, true);
         }
     }
 
     // Only driable blocks can be dried
     public static void registerDry() {
-        UseBlockCallback.EVENT.register((player, world, hand, blockHit) -> {
-            BlockState state = world.getBlockState(blockHit.getBlockPos());
+        UseBlockCallback.EVENT.register((player, level, hand, blockHit) -> {
+            BlockState state = level.getBlockState(blockHit.getBlockPos());
 
-            if (!player.isSpectator() && world instanceof ServerLevel serverWorld && state.is(DriableTag)) {
+            if (!player.isSpectator() && state.is(DriableTag)) {
                 if (player.getItemInHand(hand).is(Items.GLASS_BOTTLE) && state.getBlock() instanceof Wettable wettableBlock) {
-                    wettableBlock.getDecreasedHumidityState(state).ifPresent(blockState -> setBlockResult(blockState, serverWorld, player, blockHit, true));
+                    wettableBlock.getDecreasedHumidityState(state).ifPresent(blockState -> setBlockResult(blockState, level, player, hand, blockHit, true));
                 }
             }
 
@@ -95,15 +102,15 @@ public class Events {
         UseBlockCallback.EVENT.register((player, level, hand, blockHit) -> {
             BlockState state = level.getBlockState(blockHit.getBlockPos());
 
-            if (!player.isSpectator() && level instanceof ServerLevel serverLevel && (state.is(WettableTag) || state.is(BlockTags.CONCRETE_POWDERS))) {
+            if (!player.isSpectator() && (state.is(WettableTag) || state.is(BlockTags.CONCRETE_POWDERS))) {
                 if (player.getItemInHand(hand).is(Items.SLIME_BALL)) {
                     if (state.is(BlockTags.CONCRETE_POWDERS)) {
                         Optional.ofNullable((Block)(SLIMED_CONCRETE_POWDER_EQUIVALENCE.get()).get(state.getBlock()))
                                 .map((block) -> block.withPropertiesOf(state))
-                                .ifPresent(blockState -> setBlockResult(blockState, serverLevel, player, blockHit, false));
+                                .ifPresent(blockState -> setBlockResult(blockState, level, player, hand, blockHit, false));
                     }
                     if (state.getBlock() instanceof Wettable wettableBlock) {
-                        wettableBlock.getSlimedState(state).ifPresent(blockState -> setBlockResult(blockState, serverLevel, player, blockHit, false));
+                        wettableBlock.getSlimedState(state).ifPresent(blockState -> setBlockResult(blockState, level, player, hand, blockHit, false));
                     }
                 }
             }
