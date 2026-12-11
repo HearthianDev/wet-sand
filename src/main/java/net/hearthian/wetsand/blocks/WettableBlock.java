@@ -6,9 +6,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 
 public class WettableBlock extends Block implements Wettable {
-    private final Wettable.HumidityLevel humidityLevel;
+    private final HumidityLevel humidityLevel;
 
-    public WettableBlock(Wettable.HumidityLevel humidityLevel, AbstractBlock.Settings settings) {
+    public WettableBlock(HumidityLevel humidityLevel, AbstractBlock.Settings settings) {
         super(settings);
         this.humidityLevel = humidityLevel;
     }
@@ -22,7 +22,7 @@ public class WettableBlock extends Block implements Wettable {
         return getIncreasedHumidityBlock(state.getBlock()).isPresent();
     }
 
-    public Wettable.HumidityLevel getHumidityLevel() {
+    public HumidityLevel getHumidityLevel() {
         return this.humidityLevel;
     }
 }

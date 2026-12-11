@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "wet-sand:block/soaked_red_sand"
-    }
+    "": [
+      {
+        "model": "wet-sand:block/soaked_red_sand"
+      },
+      {
+        "model": "wet-sand:block/soaked_red_sand",
+        "y": 90
+      },
+      {
+        "model": "wet-sand:block/soaked_red_sand",
+        "y": 180
+      },
+      {
+        "model": "wet-sand:block/soaked_red_sand",
+        "y": 270
+      }
+    ]
   }
 }

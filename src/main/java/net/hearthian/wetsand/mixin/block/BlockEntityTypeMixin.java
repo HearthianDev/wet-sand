@@ -21,7 +21,18 @@ public class BlockEntityTypeMixin {
     )
     private static <T> T registerMixin(Registry<? super T> registry, String id, T entry) {
         if (id.equals("brushable_block")) {
-            return (T) BlockEntityType.Builder.create(BrushableBlockEntity::new, Blocks.SUSPICIOUS_SAND, Blocks.SUSPICIOUS_GRAVEL, MOIST_SUSPICIOUS_SAND, WET_SUSPICIOUS_SAND, SOAKED_SUSPICIOUS_SAND)
+            return (T) BlockEntityType.Builder.create(
+                            BrushableBlockEntity::new,
+                            Blocks.SUSPICIOUS_SAND,
+                            Blocks.SUSPICIOUS_GRAVEL,
+                            MOIST_SUSPICIOUS_SAND,
+                            WET_SUSPICIOUS_SAND,
+                            SOAKED_SUSPICIOUS_SAND,
+                            SLIMED_SUSPICIOUS_SAND,
+                            SLIMED_MOIST_SUSPICIOUS_SAND,
+                            SLIMED_WET_SUSPICIOUS_SAND,
+                            SLIMED_SOAKED_SUSPICIOUS_SAND
+                    )
                     .build(Util.getChoiceType(TypeReferences.BLOCK_ENTITY, "brushable_block"));
         }
 

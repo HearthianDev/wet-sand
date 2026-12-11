@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#wet-sand:suspicious_slimed",
+    "#wet-sand:slimed_concrete_powder",
+    "wet-sand:slimed_sand",
+    "wet-sand:slimed_moist_sand",
+    "wet-sand:slimed_wet_sand",
+    "wet-sand:slimed_soaked_sand",
+    "wet-sand:slimed_red_sand",
+    "wet-sand:slimed_moist_red_sand",
+    "wet-sand:slimed_wet_red_sand",
+    "wet-sand:slimed_soaked_red_sand"
+  ]
+}
