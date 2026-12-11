@@ -143,6 +143,7 @@ public class initializer {
     public static TagKey<Block> WettableTag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "wettable"));
     public static TagKey<Block> DriableTag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "driable"));
     public static TagKey<Block> SlimedTag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed"));
+    public static TagKey<Block> ConcretePowderSlimedTag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "slimed_concrete_powder"));
     public static TagKey<Block> SuspiciousSlimedTag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("wet-sand", "suspicious_slimed"));
 
     private static void registerBlockItem(String path, Block block) {
