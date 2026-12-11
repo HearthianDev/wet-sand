@@ -60,10 +60,19 @@ public class Events {
             serverLevel.setBlockState(pos, blockState);
 
             // TODO: fix
-//            player.getStackInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
+//            if (!player.isCreative()) {
+//                player.getStackInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
+//            }
 
             serverLevel.playSound(null, pos, SoundEvents.ITEM_SHOVEL_FLATTEN, SoundCategory.BLOCKS, 1.0f, 1.0f);
-            serverLevel.spawnParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 30, 0.1, 0.3, 0.1, 0);
+            serverLevel.spawnParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() - 0.1, 5, 0.25, 0.25, 0, 0.25);
+            serverLevel.spawnParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 1.1, 5, 0.25, 0.25, 0, 0.25);
+
+            serverLevel.spawnParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() - 0.1, pos.getZ() + 0.5, 5, 0.25, 0, 0.25, 0.25);
+            serverLevel.spawnParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 5, 0.25, 0, 0.25, 0.25);
+
+            serverLevel.spawnParticles(ParticleTypes.WAX_OFF, pos.getX() - 0.1, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0, 0.25, 0.25, 0.25);
+            serverLevel.spawnParticles(ParticleTypes.WAX_OFF, pos.getX() + 1.1, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0, 0.25, 0.25, 0.25);
 
             if (entity instanceof BrushableBlockEntity BrushableBlockEntity) {
                 BlockEntity entity2 = serverLevel.getBlockEntity(pos);
@@ -74,14 +83,16 @@ public class Events {
         } else {
             player.swingHand(hand);
         }
-
     }
+
     private static void setBlockResult(BlockState blockState, ServerWorld level, PlayerEntity player, BlockHitResult blockHit, boolean returnBottle) {
         if (!level.isClient()) {
             BlockPos pos = blockHit.getBlockPos();
             BlockEntity entity = level.getBlockEntity(pos);
 
-            player.getMainHandStack().decrement(1);
+            if (!player.isCreative()) {
+                player.getMainHandStack().decrement(1);
+            }
 
             if (returnBottle) {
                 player.giveItemStack(Items.POTION.getDefaultStack());
@@ -144,7 +155,7 @@ public class Events {
         UseBlockCallback.EVENT.register((player, level, hand, blockHit) -> {
             BlockState state = level.getBlockState(blockHit.getBlockPos());
 
-            if (!player.isSpectator() /*&& level instanceof ServerLevel serverLevel*/ && state.isIn(SlimedTag)) {
+            if (!player.isSpectator() && state.isIn(SlimedTag)) {
                 if (player.getStackInHand(hand).isIn(ItemTags.SHOVELS)) {
                     if (state.isIn(ConcretePowderSlimedTag)) {
                         Optional.ofNullable((Block)(SLIMED_CONCRETE_POWDER_EQUIVALENCE.get().inverse()).get(state.getBlock()))
