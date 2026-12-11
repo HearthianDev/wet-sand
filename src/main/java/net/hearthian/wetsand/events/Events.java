@@ -60,7 +60,9 @@ public class Events {
             //TODO: make this line updates the concrete powder next to water to make it concrete when deslimed
             serverLevel.setBlockAndUpdate(pos, blockState);
 
-            player.getItemInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
+            if (!player.isCreative()) {
+                player.getItemInHand(hand).hurtAndBreak(1, player, hand.asEquipmentSlot());
+            }
 
             serverLevel.playSound(null, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1.0f, 1.0f);
             serverLevel.sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() - 0.1, 5, 0.25, 0.25, 0, 0.25);
@@ -88,7 +90,9 @@ public class Events {
             BlockPos pos = blockHit.getBlockPos();
             BlockEntity entity = level.getBlockEntity(pos);
 
-            player.getMainHandItem().shrink(1);
+            if (!player.isCreative()) {
+                player.getMainHandItem().shrink(1);
+            }
 
             if (returnBottle) {
                 player.addItem(Items.POTION.getDefaultInstance());
