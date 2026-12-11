@@ -7,6 +7,7 @@ import net.hearthian.wetsand.utils.BrushableBlockEntityAccessor;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.BrushableBlock;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BrushableBlockEntity;
 import net.minecraft.fluid.Fluids;
@@ -45,6 +46,11 @@ public interface Wettable {
   HumidityLevel getHumidityLevel();
 
   default Optional<BlockState> tryDrenchOrDry(BlockState state, ServerWorld world, BlockPos pos) {
+    // TODO: remove when suspicious sand works properly
+    if (state.getBlock() instanceof BrushableBlock) {
+      return Optional.empty();
+    }
+
     int currentLevel = this.getHumidityLevel().ordinal();
     AtomicInteger closestWater = new AtomicInteger(HUMIDITY_RANGE + 1);
     AtomicBoolean shouldDry = new AtomicBoolean(true);
