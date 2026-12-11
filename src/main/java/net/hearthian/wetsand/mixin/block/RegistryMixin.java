@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static com.mojang.text2speech.Narrator.LOGGER;
+import static net.hearthian.wetsand.WetSand.LOGGER;
 import static net.hearthian.wetsand.WetSand.MOD_ID;
 import static net.hearthian.wetsand.utils.initializer.*;
 import static net.hearthian.wetsand.utils.initializer.SAND;
