@@ -13,6 +13,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BrushableBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,6 +50,11 @@ public interface Wettable {
   HumidityLevel getHumidityLevel();
 
   default Optional<BlockState> tryDrenchOrDry(BlockState state, ServerLevel world, BlockPos pos) {
+    // TODO: remove when suspicious sand works properly
+    if (state.getBlock() instanceof BrushableBlock) {
+      return Optional.empty();
+    }
+
     int currentLevel = this.getHumidityLevel().ordinal();
     AtomicInteger closestWater = new AtomicInteger(HUMIDITY_RANGE + 1);
     AtomicBoolean shouldDry = new AtomicBoolean(true);
