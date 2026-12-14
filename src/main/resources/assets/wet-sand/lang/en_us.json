@@ -35,5 +35,8 @@
 	"block.wet-sand.slimed_purple_concrete_powder": "Slimed Purple Concrete Powder",
 	"block.wet-sand.slimed_red_concrete_powder": "Slimed Red Concrete Powder",
 	"block.wet-sand.slimed_white_concrete_powder": "Slimed White Concrete Powder",
-	"block.wet-sand.slimed_yellow_concrete_powder": "Slimed Yellow Concrete Powder"
+	"block.wet-sand.slimed_yellow_concrete_powder": "Slimed Yellow Concrete Powder",
+
+    "modmenu.nameTranslation.wet-sand": "Wet sand",
+	"modmenu.descriptionTranslation.wet-sand": "Adds wet sand blocks and wet concrete powder."
 }
