@@ -6,7 +6,8 @@
     "block.BlockEntityTypeMixin",
     "block.BrushableBlockEntityMixin",
     "block.RegistryMixin",
-    "block.SugarCaneBlockMixin"
+    "block.SugarCaneBlockMixin",
+    "world.generation.OceanRuinPiecesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -17,14 +17,8 @@ import org.jspecify.annotations.NonNull;
 import static net.hearthian.wetsand.utils.initializer.SuspiciousSlimedTag;
 
 public class SoakedBrushableBlock extends WettableBrushableBlock implements Wettable {
-//    public static final MapCodec<SoakedBlock> CODEC = createCodec(SoakedBrushableBlock::new);
     protected static final VoxelShape COLLISION_SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 14.0, 16.0);
     private final HumidityLevel humidityLevel;
-
-//    @Override
-//    public MapCodec<SoakedBrushableBlock> getCodec() {
-//        return CODEC;
-//    }
 
     public SoakedBrushableBlock(HumidityLevel humidityLevel, Block baseBlock, SoundEvent brushingSound, SoundEvent brushingCompleteSound, Properties settings) {
         super(humidityLevel, baseBlock, brushingSound, brushingCompleteSound, settings);
