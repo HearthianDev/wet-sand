@@ -35,5 +35,8 @@
 	"block.wet-sand.slimed_purple_concrete_powder": "Cemento morado babeado",
 	"block.wet-sand.slimed_red_concrete_powder": "Cemento rojo babeado",
 	"block.wet-sand.slimed_white_concrete_powder": "Cemento blanco babeado",
-	"block.wet-sand.slimed_yellow_concrete_powder": "Cemento amarillo babeado"
+	"block.wet-sand.slimed_yellow_concrete_powder": "Cemento amarillo babeado",
+
+	"modmenu.nameTranslation.wet-sand": "Arena mojada",
+	"modmenu.descriptionTranslation.wet-sand": "Añade bloques de arena mojada y hormigón seco."
 }
